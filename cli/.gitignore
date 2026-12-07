@@ -1,0 +1,7 @@
+/vendor
+/builds/*.phar
+/builds/ws
+.phpunit.result.cache
+.pest_cache
+.idea
+.vscode

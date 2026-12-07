@@ -13,11 +13,11 @@ return [
     |
     */
 
-    'default' => 'openai',
+    'default' => env('AI_PROVIDER', 'greenpt'),
     'default_for_images' => 'gemini',
     'default_for_audio' => 'openai',
     'default_for_transcription' => 'openai',
-    'default_for_embeddings' => 'openai',
+    'default_for_embeddings' => env('AI_EMBEDDINGS_PROVIDER', env('AI_PROVIDER', 'greenpt')),
     'default_for_reranking' => 'cohere',
     'default_for_classification' => 'typesafe',
 
@@ -109,6 +109,20 @@ return [
         'groq' => [
             'driver' => 'groq',
             'key' => env('GROQ_API_KEY'),
+        ],
+
+        // GreenPT: EU-hosted, OpenAI-compatible. The workspace default provider.
+        'greenpt' => [
+            'driver' => 'openai-compatible',
+            'key' => env('GREENPT_API_KEY'),
+            'url' => env('GREENPT_URL', 'https://api.greenpt.ai/v1'),
+            'models' => [
+                'text' => ['default' => env('GREENPT_MODEL', 'green-l')],
+                'embeddings' => [
+                    'default' => env('GREENPT_EMBEDDING_MODEL', 'green-embedding'),
+                    'dimensions' => (int) env('GREENPT_EMBEDDING_DIMENSIONS', 1024),
+                ],
+            ],
         ],
 
         'jina' => [
