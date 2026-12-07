@@ -98,6 +98,9 @@ class NativeAgentRunner
                 throw new RuntimeException('Nothing to resume: no pending tool call.');
             }
 
+            // Calls awaiting a decision stay gated on resume even if "always allow" was just granted,
+            // otherwise the SDK would not treat the history as a pause.
+            $ctx->pausedCallIds = array_keys($map);
             $this->drive(
                 $run, $ctx, $this->conversation->instructions($run),
                 messages: $messages, input: Decisions::from($map),
@@ -154,7 +157,6 @@ class NativeAgentRunner
             }
         }
         $this->flush($run, $buffer);
-        fwrite(STDERR, 'DBG '.json_encode([$resuming, $early, $final?->toolResults?->toArray()]))."\n";
 
         if (! $final) {
             throw new RuntimeException('The model returned no response.');

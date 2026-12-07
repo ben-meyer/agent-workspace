@@ -13,6 +13,9 @@ use Illuminate\Support\Str;
 /** Everything a native agent's tools need while a run executes. */
 class ToolContext
 {
+    /** @var list<string> tool call ids that are awaiting a human decision (resume) */
+    public array $pausedCallIds = [];
+
     public function __construct(
         public Run $run,
         public Agent $agent,

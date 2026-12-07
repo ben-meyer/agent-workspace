@@ -48,7 +48,11 @@ abstract class GovernedTool implements Approvable, Tool
 
     protected function needsApproval(Request $request): Approval|bool
     {
-        if ($this->policy !== AgentToolPolicy::ASK || $this->ctx->hasAllowance($this->allowanceKey())) {
+        $awaiting = $request->toolCallId() !== null && in_array($request->toolCallId(), $this->ctx->pausedCallIds, true);
+        if ($this->policy !== AgentToolPolicy::ASK && ! $awaiting) {
+            return false;
+        }
+        if (! $awaiting && $this->ctx->hasAllowance($this->allowanceKey())) {
             return false;
         }
 

@@ -23,6 +23,10 @@ foreach (['app', 'bootstrap', 'config'] as $dir) {
 foreach (['composer.json', 'composer.lock', 'ws'] as $file) {
     copy("$root/$file", "$stage/$file");
 }
+// Reuse an existing vendor/ so `composer install --no-dev` only prunes dev packages (no downloads).
+if (is_dir("$root/vendor")) {
+    passthru('cp -R '.escapeshellarg("$root/vendor").' '.escapeshellarg("$stage/vendor"));
+}
 
 passthru('cd '.escapeshellarg($stage).' && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --prefer-source --optimize-autoloader --no-interaction --no-scripts 2>&1 | tail -3', $code);
 if ($code !== 0) {
@@ -36,15 +40,17 @@ $out = "$root/builds/ws";
 
 $phar = new Phar("$out.phar", 0, 'ws.phar');
 $phar->startBuffering();
-$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stage, FilesystemIterator::SKIP_DOTS));
-foreach ($it as $file) {
-    $rel = substr($file->getPathname(), strlen($stage) + 1);
-    // skip tests/docs/VCS dirs inside vendor to keep the archive small
-    if (preg_match('#(^|/)(\.git|tests?|Tests?|docs?|examples?)/#', $rel) && str_starts_with($rel, 'vendor/')) {
-        continue;
-    }
-    $phar->addFile($file->getPathname(), $rel);
-}
+// Prune VCS, test and doc directories while walking (source installs carry full .git trees).
+$skip = ['.git', '.github', 'tests', 'test', 'Tests', 'Test', 'docs', 'doc', 'examples'];
+$filter = new RecursiveCallbackFilterIterator(
+    new RecursiveDirectoryIterator($stage, FilesystemIterator::SKIP_DOTS),
+    function (SplFileInfo $file) use ($skip, $stage): bool {
+        $rel = substr($file->getPathname(), strlen($stage) + 1);
+
+        return ! ($file->isDir() && str_starts_with($rel, 'vendor/') && in_array($file->getFilename(), $skip, true));
+    },
+);
+$phar->buildFromIterator(new RecursiveIteratorIterator($filter), $stage);
 $phar->setStub("#!/usr/bin/env php\n".<<<'STUB'
 <?php
 Phar::mapPhar('ws.phar');

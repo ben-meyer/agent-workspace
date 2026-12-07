@@ -149,7 +149,6 @@ class NativeRunnerTest extends NativeTestCase
         app(NativeAgentRunner::class)->run($run);
         app(ApprovalService::class)->decide(Approval::where('run_id', $run->id)->firstOrFail(), 'always_allow', $this->owner);
 
-        fwrite(STDERR, json_encode([Run::find($run->id)->only('status','error'), \App\Models\RunStep::where('run_id',$run->id)->pluck('label')])."\n");
         $this->assertTrue(AgentAllowance::where('agent_id', $atlas->id)->where('key', 'tool:Accounting/create_invoice')->exists());
         $this->assertSame(Run::COMPLETED, $run->refresh()->status);
         $this->assertCount(1, $this->toolCalls('create_invoice'), 'first call ran after always allow');
