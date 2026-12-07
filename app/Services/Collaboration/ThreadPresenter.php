@@ -2,7 +2,9 @@
 
 namespace App\Services\Collaboration;
 
+use App\Models\Approval;
 use App\Models\Channel;
+use App\Models\KnowledgeBase;
 use App\Models\Member;
 use App\Models\Message;
 use App\Models\Run;
@@ -10,6 +12,8 @@ use App\Models\Thread;
 use App\Models\User;
 use App\Services\Governance\Access;
 use App\Services\Governance\BudgetGuard;
+use App\Services\Knowledge\ChannelShareGuard;
+use App\Services\Knowledge\KbAccess;
 use App\Services\Orchestration\LoopGuard;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -38,8 +42,19 @@ class ThreadPresenter
         if ($message->status === Message::STATUS_HELD) {
             $invoker = $message->run?->invoker;
             $payload['held_for'] = $invoker?->name;
-            if ($invoker?->id !== $viewer->id) {
+            $approval = Approval::find($message->meta['held']['approval_id'] ?? 0);
+            $canDecide = $approval && $approval->isPending() && ChannelShareGuard::canDecide($approval, $viewer);
+            if ($invoker?->id !== $viewer->id && ! $canDecide) {
+                // Everyone else only learns that something is waiting; reason, KBs and members stay hidden.
                 $payload['body'] = '';
+                $payload['meta'] = ['held' => ['waiting' => true]];
+            } elseif ($canDecide) {
+                $kind = $approval->payload['kind'] ?? 'access';
+                $viewerMember = $viewer->ensureMember();
+                $kbs = KnowledgeBase::query()->whereIn('id', $approval->payload['kb_ids'] ?? [])->get();
+                $payload['meta']['held']['can_decide'] = true;
+                $payload['meta']['held']['can_grant'] = $kind !== 'quoting'
+                    && $kbs->every(fn (KnowledgeBase $kb) => KbAccess::effective($viewerMember, $kb) !== null);
             }
         }
 
