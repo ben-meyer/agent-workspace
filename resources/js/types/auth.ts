@@ -14,6 +14,9 @@ export type User = {
 
 export type Auth = {
     user: User;
+    member: import('./workspace').MemberCard | null;
+    role: import('./workspace').Role | null;
+    can_build_agents: boolean;
 };
 
 /* @chisel-passkeys */

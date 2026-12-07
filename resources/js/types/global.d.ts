@@ -12,6 +12,7 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             sidebarOpen: boolean;
+            workspace: import('@/types/workspace').WorkspaceNav | null;
             [key: string]: unknown;
         };
     }

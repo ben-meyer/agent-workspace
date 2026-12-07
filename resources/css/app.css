@@ -8,8 +8,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+    --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Inter', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
@@ -51,6 +52,27 @@
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
 
+    /* Agent Workspace design system */
+    --color-canvas: var(--canvas);
+    --color-ink: var(--ink);
+    --color-ink-2: var(--ink-2);
+    --color-ink-3: var(--ink-3);
+    --color-ink-4: var(--ink-4);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-brand: var(--brand);
+    --color-brand-hover: var(--brand-hover);
+    --color-brand-soft: var(--brand-soft);
+    --color-attention: var(--attention);
+    --color-attention-soft: var(--attention-soft);
+    --color-attention-line: var(--attention-line);
+    --color-attention-ink: var(--attention-ink);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-success: var(--success);
+    --color-success-soft: var(--success-soft);
+    --color-hover: var(--hover);
+
     --color-sidebar: var(--sidebar);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar-primary: var(--sidebar-primary);
@@ -62,32 +84,53 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    /* Agent Workspace palette (docs/design) */
+    --canvas: #F7F8FA;
+    --ink: #0F1115;
+    --ink-2: #353A45;
+    --ink-3: #5B6170;
+    --ink-4: #8A90A0;
+    --line: #E4E7EC;
+    --line-strong: #D5D9E0;
+    --brand: #2B59FF;
+    --brand-hover: #1E44D6;
+    --brand-soft: #EAF0FF;
+    --attention: #A3530A;
+    --attention-soft: #FBEFDF;
+    --attention-line: #D9C7A8;
+    --attention-ink: #3A2E1A;
+    --danger: #9A2B1F;
+    --danger-soft: #FBECE9;
+    --success: #1F7A4D;
+    --success-soft: #E6F4EC;
+    --hover: #E7EAF0;
+
+    --background: #F7F8FA;
+    --foreground: #0F1115;
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
+    --primary: #2B59FF;
+    --primary-foreground: #FFFFFF;
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    --muted-foreground: #646B7A;
     --accent: oklch(0.97 0 0);
     --accent-foreground: oklch(0.205 0 0);
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
+    --border: #E4E7EC;
+    --input: #D5D9E0;
+    --ring: rgba(43, 89, 255, 0.45);
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
     --chart-4: oklch(0.828 0.189 84.429);
     --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
+    --radius: 0.5rem;
+    --sidebar: #F1F3F6;
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
     --sidebar-primary-foreground: oklch(0.985 0 0);
@@ -98,7 +141,27 @@
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
+    --canvas: #0E1014;
+    --ink: #F1F3F6;
+    --ink-2: #C9CDD6;
+    --ink-3: #9AA0AD;
+    --ink-4: #6E7483;
+    --line: #23262E;
+    --line-strong: #2E323B;
+    --brand: #5B7FFF;
+    --brand-hover: #7C98FF;
+    --brand-soft: #1A2342;
+    --attention: #E08A3A;
+    --attention-soft: #2E2115;
+    --attention-line: #5A4326;
+    --attention-ink: #F3DFC4;
+    --danger: #F07A6A;
+    --danger-soft: #3A1A16;
+    --success: #4CC38A;
+    --success-soft: #12291D;
+    --hover: #1C1F26;
+
+    --background: #0E1014;
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.145 0 0);
     --card-foreground: oklch(0.985 0 0);
@@ -138,6 +201,10 @@
     }
 
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background text-foreground antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
     }
 }

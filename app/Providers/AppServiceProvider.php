@@ -2,6 +2,13 @@
 
 namespace App\Providers;
 
+use App\Services\Governance\ApprovalService;
+use App\Services\Governance\Notifier;
+use App\Services\Governance\NullPushSender;
+use App\Services\Governance\PushSender;
+use App\Services\Messaging\MessagePoster;
+use App\Services\Orchestration\RunManager;
+use App\Services\Orchestration\WakeDispatcher;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +22,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Core governance & orchestration services are singletons so handler registries persist.
+        $this->app->singleton(ApprovalService::class);
+        $this->app->singleton(Notifier::class);
+        $this->app->singletonIf(PushSender::class, NullPushSender::class);
+        $this->app->singleton(MessagePoster::class);
+        $this->app->singleton(WakeDispatcher::class);
+        $this->app->singleton(RunManager::class);
     }
 
     /**
