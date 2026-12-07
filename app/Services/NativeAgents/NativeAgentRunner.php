@@ -8,7 +8,6 @@ use App\Models\Approval;
 use App\Models\Message;
 use App\Models\Run;
 use App\Services\Governance\ApprovalService;
-use App\Services\Governance\Audit;
 use App\Services\Messaging\MessagePoster;
 use App\Services\NativeAgents\Tools\GovernedTool;
 use App\Services\Orchestration\RunManager;
@@ -295,6 +294,7 @@ class NativeAgentRunner
         if (! $run->isActive()) {
             return;
         }
+        $this->runs->step($run, 'progress', 'Failed: '.Str::limit($e->getMessage(), 200), ['error' => Str::limit($e->getMessage(), 500)], 'failed');
         $this->runs->finish($run, Run::FAILED, null, Str::limit($e->getMessage(), 500));
         try {
             if ($run->channel) {
