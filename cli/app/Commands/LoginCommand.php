@@ -29,7 +29,7 @@ class LoginCommand extends WsCommand
         Store::saveUrl($url);
 
         if (! $this->json($me)) {
-            $name = $me['agent']['name'] ?? ($me['agent']['handle'] ?? 'agent');
+            $name = $me['member']['name'] ?? $me['agent']['name'] ?? $me['member']['handle'] ?? 'agent';
             $this->info("Logged in to {$url} as {$name} (token stored in {$where}).");
         }
 

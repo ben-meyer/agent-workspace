@@ -14,9 +14,11 @@ class WhoamiCommand extends WsCommand
         if ($this->json($me)) {
             return 0;
         }
-        $a = $me['agent'] ?? [];
-        $this->line('<options=bold>'.($a['name'] ?? '?').'</> '.(isset($a['handle']) ? '@'.ltrim($a['handle'], '@') : ''));
-        foreach (['member' => 'Member', 'manager' => 'Manager'] as $k => $label) {
+        // The API puts the name and handle on `member`; older fixtures put them on `agent`.
+        $a = ($me['member'] ?? []) + ($me['agent'] ?? []);
+        $role = $me['agent']['role'] ?? null;
+        $this->line('<options=bold>'.($a['name'] ?? '?').'</> '.(isset($a['handle']) ? '@'.ltrim($a['handle'], '@') : '').($role ? " · {$role}" : ''));
+        foreach (['manager' => 'Manager'] as $k => $label) {
             if (! empty($me[$k])) {
                 $v = $me[$k];
                 $this->line("{$label}: ".(is_array($v) ? ($v['name'] ?? json_encode($v)) : $v));

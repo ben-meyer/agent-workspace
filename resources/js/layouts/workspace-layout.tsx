@@ -5,8 +5,10 @@ import {
     BookOpen,
     Inbox,
     Menu,
+    Plug,
     Plus,
     ScrollText,
+    Sparkles,
     Settings,
     Users,
     X,
@@ -23,7 +25,7 @@ import { cn } from '@/lib/utils';
  * and primary actions stay within thumb reach.
  *
  * URL contract used by the sidebar (each slice implements its own pages):
- *   /inbox · /agents · /knowledge · /channels/{id} · /people · /audit · /settings/profile
+ *   /inbox · /agents · /knowledge · /channels/{id} · /people · /tools · /skills · /audit · /settings/profile
  */
 export default function WorkspaceLayout({ children }: { children: ReactNode }) {
     const { auth, workspace } = usePage().props;
@@ -135,9 +137,17 @@ export default function WorkspaceLayout({ children }: { children: ReactNode }) {
                     </NavLink>
                 )}
                 {auth.role === 'owner' && (
-                    <NavLink href="/audit" on={isOn('/audit')} icon={<ScrollText className="size-4" />}>
-                        Audit log
-                    </NavLink>
+                    <>
+                        <NavLink href="/tools" on={isOn('/tools')} icon={<Plug className="size-4" />}>
+                            Tools
+                        </NavLink>
+                        <NavLink href="/skills" on={isOn('/skills')} icon={<Sparkles className="size-4" />}>
+                            Skills
+                        </NavLink>
+                        <NavLink href="/audit" on={isOn('/audit')} icon={<ScrollText className="size-4" />}>
+                            Audit log
+                        </NavLink>
+                    </>
                 )}
                 <NavLink
                     href="/settings/profile"

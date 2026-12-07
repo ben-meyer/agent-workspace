@@ -11,6 +11,7 @@ use App\Models\Message;
 use App\Models\Run;
 use App\Models\Thread;
 use App\Models\User;
+use App\Services\Knowledge\SkillInstaller;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -124,6 +125,16 @@ class DatabaseSeeder extends Seeder
         $eng->items()->create(['kind' => 'note', 'title' => 'Deploy runbook', 'body' => "1. git pull\n2. composer install --no-dev\n3. php artisan migrate --force\n4. npm run build\n5. php artisan reverb:restart && php artisan queue:restart", 'created_by_member_id' => $benM->id]);
         $fin->items()->create(['kind' => 'note', 'title' => 'Month-end close', 'body' => 'Reconcile Stripe payouts, file receipts, export to accountant by the 5th.', 'created_by_member_id' => $benM->id]);
         $prod->items()->create(['kind' => 'note', 'title' => 'PWA launch checklist', 'body' => "- Manifest and icons\n- Web Push with VAPID keys\n- Offline shell\n- Install prompt copy", 'created_by_member_id' => $benM->id]);
+
+        // Skills library: an approved version pinned to Orion, and a newer one waiting for review.
+        $skills = app(SkillInstaller::class);
+        $writer = "---\nname: kb-writer\ndescription: Write short, sourced notes into a workspace knowledge base.\nversion: 1.2\n---\n\n# KB writer\n\n1. Search the target KB first so you don't duplicate a note.\n2. Keep notes under 300 words, with sources as links at the end.\n3. Post the note with `ws kb write <kb> --title ...` and link it in the thread.\n";
+        $approved = $skills->addVersion($writer, [], $ben);
+        $skills->approve($approved, $ben);
+        $skills->attach($approved, $orion, $ben);
+        $skills->addVersion(str_replace('version: 1.2', 'version: 1.3', $writer)."4. Run `scripts/lint.sh` on the note before posting.\n", [
+            ['path' => 'scripts/lint.sh', 'content' => "#!/bin/sh\n# Fail on notes over 300 words.\n[ \"\$(wc -w < \"\$1\")\" -le 300 ]\n"],
+        ], $ben);
 
         foreach ([$scout, $atlas] as $native) {
             // The Knowledge slice creates a memory KB when an agent is created; only add one if it's missing.
