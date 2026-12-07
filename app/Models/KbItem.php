@@ -10,6 +10,8 @@ class KbItem extends Model
 {
     protected $guarded = [];
 
+    protected $attributes = ['index_status' => 'pending', 'size' => 0];
+
     protected function casts(): array
     {
         return ['indexed_at' => 'datetime'];

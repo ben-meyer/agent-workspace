@@ -22,6 +22,8 @@ class Channel extends Model
 
     protected $guarded = [];
 
+    protected $attributes = ['kind' => 'channel', 'visibility' => 'open'];
+
     protected function casts(): array
     {
         return ['archived_at' => 'datetime'];

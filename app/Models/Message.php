@@ -45,6 +45,8 @@ class Message extends Model
 
     protected $guarded = [];
 
+    protected $attributes = ['kind' => 'text', 'status' => 'sent', 'reply_count' => 0];
+
     protected function casts(): array
     {
         return ['meta' => 'array', 'edited_at' => 'datetime'];

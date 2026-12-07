@@ -119,6 +119,34 @@ class WakeDispatcher
         return $this->deliver($run);
     }
 
+    /**
+     * Wake a manager agent for an escalation from one of its reports. Returns null when the manager
+     * can't take it (paused, over budget), so the caller falls back to the invoker's inbox.
+     */
+    public function escalateTo(Agent $manager, Message $message, Run $from): ?Run
+    {
+        if ($manager->status === 'paused' || BudgetGuard::runDenial($manager) || ! $message->channel->hasMember($manager->member)) {
+            return null;
+        }
+        $run = Run::create([
+            'agent_id' => $manager->id,
+            'channel_id' => $message->channel_id,
+            'thread_id' => $message->thread_id,
+            'trigger_message_id' => $message->id,
+            'invoker_user_id' => $from->invoker_user_id,
+            'parent_run_id' => $from->id,
+            'depth' => max(0, $from->depth - 1),
+            'status' => Run::QUEUED,
+            'brief' => $message->body,
+        ]);
+        BudgetGuard::recordRun($manager);
+        $message->mentions()->where('member_id', $manager->member_id)->update(['run_id' => $run->id, 'outcome' => MessageMention::WOKEN]);
+        Audit::record('run.created', ['actor' => $from->agent, 'run' => $run, 'subject' => $run, 'inputs' => ['escalation_from_run_id' => $from->id]]);
+        $this->deliver($run);
+
+        return $run;
+    }
+
     /** @return array{0: string, 1: Run, 2: string|null} */
     public function deliver(Run $run): array
     {

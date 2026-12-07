@@ -11,6 +11,8 @@ class AgentUsage extends Model
 
     protected $guarded = [];
 
+    protected $attributes = ['runs' => 0, 'posts' => 0, 'tokens' => 0, 'cost_micros' => 0, 'warned_80' => false];
+
     protected function casts(): array
     {
         return ['warned_80' => 'boolean'];

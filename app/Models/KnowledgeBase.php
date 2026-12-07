@@ -16,6 +16,8 @@ class KnowledgeBase extends Model
 {
     protected $guarded = [];
 
+    protected $attributes = ['allow_quoting' => false];
+
     protected function casts(): array
     {
         return ['allow_quoting' => 'boolean'];

@@ -22,6 +22,8 @@ class Thread extends Model
 {
     protected $guarded = [];
 
+    protected $attributes = ['agent_turns_since_human' => 0, 'is_side_thread' => false];
+
     protected function casts(): array
     {
         return [

@@ -126,9 +126,10 @@ class DatabaseSeeder extends Seeder
         $prod->items()->create(['kind' => 'note', 'title' => 'PWA launch checklist', 'body' => "- Manifest and icons\n- Web Push with VAPID keys\n- Offline shell\n- Install prompt copy", 'created_by_member_id' => $benM->id]);
 
         foreach ([$scout, $atlas] as $native) {
-            KnowledgeBase::create([
+            // The Knowledge slice creates a memory KB when an agent is created; only add one if it's missing.
+            KnowledgeBase::firstOrCreate(['memory_agent_id' => $native->id], [
                 'name' => $native->member->name.' memory', 'slug' => Str::slug($native->member->name).'-memory',
-                'description' => 'Private memory for '.$native->member->name, 'memory_agent_id' => $native->id,
+                'description' => 'Private memory for '.$native->member->name,
             ]);
         }
     }
@@ -137,7 +138,7 @@ class DatabaseSeeder extends Seeder
     {
         $member = Member::create(['kind' => Member::AGENT, 'handle' => $handle, 'name' => $name, 'avatar_color' => $color]);
 
-        return Agent::create(['member_id' => $member->id, 'scope' => Agent::SCOPE_WORKSPACE] + $attrs);
+        return Agent::create($attrs + ['member_id' => $member->id, 'scope' => Agent::SCOPE_WORKSPACE]);
     }
 
     protected function channel(string $name, string $topic, Member $creator, array $members, string $visibility = 'open'): Channel

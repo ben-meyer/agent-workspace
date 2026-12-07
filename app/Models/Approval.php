@@ -47,6 +47,8 @@ class Approval extends Model
 
     protected $guarded = [];
 
+    protected $attributes = ['status' => 'pending'];
+
     protected function casts(): array
     {
         return ['context' => 'array', 'payload' => 'array', 'decided_at' => 'datetime'];

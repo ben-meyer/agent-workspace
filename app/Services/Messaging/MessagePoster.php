@@ -70,7 +70,7 @@ class MessagePoster
 
         if ($message->status === Message::STATUS_SENT && empty($options['skip_hold']) && static::$holdCheck
             && ($held = (static::$holdCheck)($message, $run))) {
-            $message->update(['status' => Message::STATUS_HELD, 'meta' => array_merge($message->meta ?? [], ['held' => $held])]);
+            $message->update(['status' => Message::STATUS_HELD, 'meta' => array_merge($message->meta ?? [], ['held' => is_string($held) ? ['reason' => $held] : $held])]);
         }
 
         if ($message->status === Message::STATUS_SENT) {

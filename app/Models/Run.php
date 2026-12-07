@@ -39,6 +39,8 @@ class Run extends Model
 
     protected $guarded = [];
 
+    protected $attributes = ['status' => 'queued', 'depth' => 0, 'steps_count' => 0, 'actions_count' => 0, 'tokens_in' => 0, 'tokens_out' => 0, 'cost_micros' => 0, 'cost_reported' => false];
+
     protected function casts(): array
     {
         return [

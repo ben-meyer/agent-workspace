@@ -129,11 +129,14 @@ class RunManager
         $manager = $agent->manager;
         Audit::record('run.escalated', ['actor' => $agent, 'run' => $run, 'inputs' => ['reason' => $reason]]);
         if ($manager && $manager->isAgent() && $manager->agent && $run->thread) {
-            app(MessagePoster::class)->post($agent->member, $run->channel, $run->thread,
+            // Escalation flows up: post the note without triggering mention wakes, then wake the
+            // manager directly (no wake-permission or depth check — reports may always escalate).
+            $message = app(MessagePoster::class)->post($agent->member, $run->channel, $run->thread,
                 "@{$manager->handle} Escalating: {$reason}",
-                ['kind' => Message::KIND_SYSTEM, 'run' => $run, 'meta' => ['escalation' => true], 'count_action' => false]);
-
-            return;
+                ['kind' => Message::KIND_SYSTEM, 'run' => $run, 'meta' => ['escalation' => true], 'count_action' => false, 'wake' => false, 'skip_hold' => true]);
+            if (app(WakeDispatcher::class)->escalateTo($manager->agent, $message, $run)) {
+                return;
+            }
         }
         app(ApprovalService::class)->request([
             'kind' => Approval::ESCALATION,

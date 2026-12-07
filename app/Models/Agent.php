@@ -44,6 +44,8 @@ class Agent extends Model
 
     protected $guarded = [];
 
+    protected $attributes = ['status' => 'idle', 'scope' => 'workspace', 'wake_policy' => 'named', 'post_mode' => 'direct', 'consecutive_failures' => 0, 'asks_for_approval' => false, 'posts_per_hour' => 30, 'monthly_run_limit' => 0, 'monthly_post_limit' => 0, 'monthly_cost_limit_micros' => 0, 'per_run_action_limit' => 50];
+
     protected function casts(): array
     {
         return [
