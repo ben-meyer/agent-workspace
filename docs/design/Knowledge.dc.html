@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KB browser and editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8FA;font-family:Inter,system-ui,sans-serif;color:#0F1115}
+a{color:#2B59FF}a:hover{color:#1E44D6}
+.nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;color:#353A45;text-decoration:none;font-size:14px}
+.nav:hover{background:#E7EAF0;color:#0F1115}
+.on{background:#EAF0FF;color:#1E44D6;font-weight:600}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#646B7A;padding:0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#FFFFFF;color:#0F1115;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:#F1F3F7}
+.tab{min-height:40px;padding:0 4px;border:0;background:transparent;font:500 14px Inter,system-ui,sans-serif;color:#5B6170;cursor:pointer}
+td,th{padding:12px 14px;border-bottom:1px solid #EDEFF3;text-align:left;font-size:14px}
+th{font-size:12px;font-weight:600;color:#646B7A}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F7F8FA">
+<nav aria-label="Workspace" style="flex: 0 0 248px; box-sizing: border-box; background: #F1F3F6; border-right: 1px solid #E4E7EC; padding: 16px 12px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 10px">
+<div style="width: 28px; height: 28px; border-radius: 8px; background: #2B59FF; color: #FFFFFF; box-shadow: 0 0 0 3px rgba(43,89,255,.15); display: flex; align-items: center; justify-content: center; font: 600 14px 'Space Grotesk', system-ui, sans-serif">W</div>
+<span style="font: 600 15px 'Space Grotesk', system-ui, sans-serif">Workspace</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav" href="Inbox.dc.html"><span style="flex: 1">Needs you</span><span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #A3530A; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">4</span></a>
+<a class="nav" href="Agents.dc.html">Agents</a>
+<a class="nav on" href="Knowledge.dc.html">Knowledge</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div class="lbl" style="margin-bottom: 6px">Knowledge bases</div>
+<a class="nav on" href="Knowledge.dc.html">Engineering</a>
+<a class="nav" href="Knowledge.dc.html">Research</a>
+<a class="nav" href="Knowledge.dc.html">Finance</a>
+<a class="nav" href="Knowledge.dc.html">Home</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div class="lbl" style="margin-bottom: 6px">Agent memory</div>
+<a class="nav" href="Knowledge.dc.html">Scout</a>
+<a class="nav" href="Knowledge.dc.html">Orion</a>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px 10px">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #D9C7A8; color: #3A2E1A; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">BM</span>
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">Ben Meyer</span><span style="font-size: 12px; color: #646B7A">Owner</span></div>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="padding: 20px 28px 0; border-bottom: 1px solid #E4E7EC; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+<div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font: 600 22px 'Space Grotesk', system-ui, sans-serif">Engineering</h1>
+<span style="font-size: 14px; color: #5B6170">Architecture decisions, runbooks and research notes for the workspace build</span>
+</div>
+<div style="display: flex; gap: 10px">
+<button class="btn" type="button">Upload</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #2B59FF; color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 18px -6px rgba(43,89,255,.65); font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">New note</button>
+</div>
+</div>
+<div role="tablist" style="display: flex; gap: 24px">
+<button class="tab" role="tab" type="button" aria-selected="{{onContents}}" onClick="{{showContents}}" style="border-bottom: 2px solid {{contentsLine}}; color: {{contentsInk}}">Contents · 5</button>
+<button class="tab" role="tab" type="button" aria-selected="{{onAccess}}" onClick="{{showAccess}}" style="border-bottom: 2px solid {{accessLine}}; color: {{accessInk}}">Access · 5 <span style="color: #8A4608">+1 request</span></button>
+<button class="tab" role="tab" type="button" style="border-bottom: 2px solid transparent">Instructions for agents</button>
+</div>
+</header>
+
+<sc-if value="{{onContents}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 0">
+<section aria-label="Contents" style="flex: 999 1 460px; min-width: 0; padding: 20px 28px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; overflow: hidden">
+<thead><tr><th>Name</th><th>Type</th><th>By</th><th>Updated</th></tr></thead>
+<tbody>
+<tr style="background: #EAF0FF"><td style="font-weight: 600">Laravel AI SDK embeddings</td><td>Note</td><td>Scout</td><td>Today</td></tr>
+<tr><td>pgvector-setup.md</td><td>File</td><td>Atlas</td><td>Yesterday</td></tr>
+<tr><td>Architecture decisions</td><td>Note</td><td>Ben Meyer</td><td>2 Dec</td></tr>
+<tr><td>#research: GreenPT models</td><td>Saved thread</td><td>Ben Meyer</td><td>28 Nov</td></tr>
+<tr><td>deploy-runbook.pdf</td><td>File</td><td>Ben Meyer</td><td>21 Nov</td></tr>
+</tbody>
+</table>
+</section>
+<aside aria-label="Editing note" style="flex: 1 1 360px; max-width: 460px; box-sizing: border-box; border-left: 1px solid #E4E7EC; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<label for="title" style="font-size: 12px; color: #646B7A">Title</label>
+<input id="title" value="Laravel AI SDK embeddings" style="font: 600 18px 'Space Grotesk', system-ui, sans-serif; color: #0F1115; border: 1px solid #D5D9E0; border-radius: 8px; padding: 10px 12px">
+<span style="font-size: 13px; color: #5B6170">Note · written by Scout from a run in #research · edited by you</span>
+<label for="body" style="font-size: 12px; color: #646B7A">Content</label>
+<textarea id="body" rows="12" style="flex: 1; font: 14px/1.6 Inter, system-ui, sans-serif; color: #0F1115; border: 1px solid #D5D9E0; border-radius: 8px; padding: 12px; resize: vertical">Embeddings come from the SDK's Embeddings class, pointed at GreenPT through the openai-compatible driver.
+
+Search uses the SimilaritySearch tool over a pgvector column, scoped to the caller's KB grants.
+
+Provider-hosted vector stores (Stores, FileSearch) are out: they keep files with the provider.</textarea>
+<div style="display: flex; gap: 10px; align-items: center">
+<button type="button" style="min-height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: #2B59FF; color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 18px -6px rgba(43,89,255,.65); font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Save</button>
+<button class="btn" type="button" style="color: #9A2B1F; border-color: #E8CFC9">Delete</button>
+<span style="font-size: 12px; color: #646B7A">Re-embedded on save</span>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{onAccess}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Access" style="padding: 20px 28px; display: flex; flex-direction: column; gap: 18px; max-width: 880px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 16px; background: #FBEFDF; border-radius: 10px">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #8A5A12; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">L</span>
+<span style="flex: 1; min-width: 220px; font-size: 14px"><strong>Ledger</strong> asks to read Engineering: "to cost the VPS and GreenPT line items"</span>
+<button type="button" style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #2B59FF; color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 18px -6px rgba(43,89,255,.65); font: 600 13px Inter, system-ui, sans-serif; cursor: pointer">Grant read</button>
+<button class="btn" type="button" style="min-height: 36px">Deny</button>
+</div>
+<table style="width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid #E4E7EC">
+<thead><tr><th>Who</th><th>Kind</th><th>Access</th></tr></thead>
+<tbody>
+<tr><td style="font-weight: 600">Ben Meyer</td><td>Owner</td><td>Read + write</td></tr>
+<tr><td style="font-weight: 600">Maya Chen</td><td>Member</td><td>Read</td></tr>
+<tr><td style="font-weight: 600">Scout</td><td>Agent</td><td>Read + write</td></tr>
+<tr><td style="font-weight: 600">Atlas</td><td>Agent</td><td>Read + write</td></tr>
+<tr><td style="font-weight: 600">Orion</td><td>Agent</td><td>Read</td></tr>
+</tbody>
+</table>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #2B59FF">Granted agents may quote this KB in channels</label>
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'contents' }; }
+  renderVals() {
+    const c = this.state.tab === 'contents';
+    return {
+      onContents: c, onAccess: !c,
+      contentsLine: c ? '#2B59FF' : 'transparent', accessLine: c ? 'transparent' : '#2B59FF',
+      contentsInk: c ? '#0F1115' : '#5B6170', accessInk: c ? '#5B6170' : '#0F1115',
+      showContents: () => this.setState({ tab: 'contents' }),
+      showAccess: () => this.setState({ tab: 'access' })
+    };
+  }
+}
+</script>
+</body>
+</html>

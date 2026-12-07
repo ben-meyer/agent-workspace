@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Needs you inbox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8FA;font-family:Inter,system-ui,sans-serif;color:#0F1115}
+a{color:#2B59FF}a:hover{color:#1E44D6}
+.nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;color:#353A45;text-decoration:none;font-size:14px}
+.nav:hover{background:#E7EAF0;color:#0F1115}
+.on{background:#EAF0FF;color:#1E44D6;font-weight:600}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#646B7A;padding:0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#FFFFFF;color:#0F1115;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:#F1F3F7}
+.item{display:flex;gap:12px;width:100%;text-align:left;padding:14px 16px;border:0;border-bottom:1px solid #EDEFF3;background:transparent;font:inherit;color:inherit;cursor:pointer}
+.item:hover{background:#F1F3F7}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F7F8FA">
+<nav aria-label="Workspace" style="flex: 0 0 248px; box-sizing: border-box; background: #F1F3F6; border-right: 1px solid #E4E7EC; padding: 16px 12px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 10px">
+<div style="width: 28px; height: 28px; border-radius: 8px; background: #2B59FF; color: #FFFFFF; box-shadow: 0 0 0 3px rgba(43,89,255,.15); display: flex; align-items: center; justify-content: center; font: 600 14px 'Space Grotesk', system-ui, sans-serif">W</div>
+<span style="font: 600 15px 'Space Grotesk', system-ui, sans-serif">Workspace</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav on" href="Inbox.dc.html"><span style="flex: 1">Needs you</span><span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #A3530A; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">4</span></a>
+<a class="nav" href="Agents.dc.html">Agents</a>
+<a class="nav" href="Knowledge.dc.html">Knowledge</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div class="lbl" style="margin-bottom: 6px">Channels</div>
+<a class="nav" href="Warning.dc.html"><span style="color: #8A90A0">#</span>product</a>
+<a class="nav" href="Main.dc.html"><span style="color: #8A90A0">#</span>research</a>
+<a class="nav" href="Main.dc.html"><span style="color: #8A90A0">#</span>home</a>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px 10px">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #D9C7A8; color: #3A2E1A; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">BM</span>
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">Ben Meyer</span><span style="font-size: 12px; color: #646B7A">Owner</span></div>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap">
+<section aria-label="Waiting on you" style="flex: 1 1 360px; max-width: 440px; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E4E7EC; display: flex; flex-direction: column">
+<header style="padding: 22px 20px 16px; border-bottom: 1px solid #E4E7EC; display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font: 600 22px 'Space Grotesk', system-ui, sans-serif">Needs you</h1>
+<span style="font-size: 13px; color: #5B6170">4 decisions waiting · only these send notifications</span>
+</header>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<button class="item" type="button" onClick="{{it.pick}}" aria-pressed="{{it.selected}}" style="background: {{it.bg}}">
+<span style="flex: 0 0 34px; height: 34px; border-radius: {{it.radius}}; background: {{it.colour}}; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{it.initial}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #8A4608">{{it.kind}}</span><span style="font-size: 12px; color: #646B7A">{{it.when}}</span></span>
+<span style="font-size: 14px; font-weight: 600; line-height: 1.35">{{it.title}}</span>
+<span style="font-size: 13px; color: #5B6170">{{it.context}}</span>
+</span>
+</button>
+</sc-for>
+</section>
+
+<section aria-label="Decision" style="flex: 999 1 420px; min-width: 0; padding: 32px 40px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 44px; height: 44px; border-radius: {{sel.radius}}; background: {{sel.colour}}; color: #FFFFFF; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{sel.initial}}</span>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<h2 style="margin: 0; font: 600 22px 'Space Grotesk', system-ui, sans-serif; text-wrap: pretty">{{sel.title}}</h2>
+<span style="font-size: 13px; color: #5B6170">{{sel.context}}</span>
+</div>
+</div>
+<div style="max-width: 640px; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #646B7A">Exactly what will happen</span>
+<dl style="margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; font-size: 14px">
+<sc-for list="{{sel.rows}}" as="r" hint-placeholder-count="4">
+<dt style="color: #5B6170">{{r.k}}</dt><dd style="margin: 0; font-weight: 500">{{r.v}}</dd>
+</sc-for>
+</dl>
+</div>
+<div style="max-width: 640px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #646B7A">Why</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">{{sel.why}}</p>
+</div>
+<div style="max-width: 640px; display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="min-height: 40px; padding: 0 20px; border: 0; border-radius: 8px; background: #2B59FF; color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 18px -6px rgba(43,89,255,.65); font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Approve</button>
+<button class="btn" type="button">Deny</button>
+<sc-if value="{{sel.always}}" hint-placeholder-val="{{ true }}"><button class="btn" type="button">Always allow this for Atlas</button></sc-if>
+</div>
+<span style="font-size: 13px; color: #646B7A">{{sel.note}}</span>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 0 }; }
+  renderVals() {
+    const data = [
+      { kind: 'Approval request', when: '2m', initial: 'A', colour: '#7A4E9C', radius: '9px', title: 'Atlas asks before opening a pull request', context: 'Run you started in #product', always: true,
+        rows: [{ k: 'Using', v: 'Atlas\u2019s own GitHub connection' }, { k: 'Action', v: 'Open a pull request' }, { k: 'Repository', v: 'ben/agent-workspace' }, { k: 'Branch', v: 'kb-pgvector into main' }, { k: 'Title', v: 'Add pgvector migration for knowledge bases' }],
+        why: 'You asked for the KB tables in #product. The migration and model are written and the tests pass locally; opening the PR is the last step.', note: 'You see this because you started the run. Atlas chose to ask; it waits for your answer. Run so far: 6 steps.' },
+      { kind: 'KB access', when: '18m', initial: 'S', colour: '#2B59FF', radius: '9px', title: 'Scout asks to read Finance', context: 'Research agent · reports to Orion', always: false,
+        rows: [{ k: 'Knowledge base', v: 'Finance' }, { k: 'Access', v: 'Read' }, { k: 'Agent', v: 'Scout' }, { k: 'Expires', v: 'Never, until revoked' }],
+        why: 'To compare inference spend across providers I need last quarter’s invoices, which live in Finance.', note: 'Only you can grant agents access to a knowledge base.' },
+      { kind: 'New agent', when: '1h', initial: 'O', colour: '#2F4B7C', radius: '9px', title: 'Orion proposes Calendar Scout', context: 'Would report to Orion', always: false,
+        rows: [{ k: 'Name', v: 'Calendar Scout' }, { k: 'Role', v: 'Finds free slots across your calendars' }, { k: 'Gateway tools', v: 'Google Calendar: read only' }, { k: 'Budget', v: '50 runs a month (from Orion’s 200)' }],
+        why: 'Scheduling requests take up a third of my runs. A dedicated agent with read-only calendar access would keep them out of my queue.', note: 'On approval the token goes to Orion, which starts the agent on the Pi.' },
+      { kind: 'Tool call', when: '3h', initial: 'L', colour: '#8A5A12', radius: '9px', title: 'Ledger needs approval to create an invoice', context: 'Native agent · run you started in a DM', always: true,
+        rows: [{ k: 'Server', v: 'Accounting (remote MCP)' }, { k: 'Tool', v: 'create_invoice (set to Ask)' }, { k: 'Customer', v: '[CLIENT NAME]' }, { k: 'Amount', v: '[AMOUNT]' }, { k: 'Status', v: 'Draft, not sent' }],
+        why: 'You asked me to raise the December retainer invoice. It will be created as a draft for you to send.', note: 'Ledger is a native agent, so this is enforced: the run is stopped until you decide.' }
+    ];
+    const items = data.map((d, i) => ({ ...d, selected: i === this.state.picked,
+      bg: i === this.state.picked ? '#EAF0FF' : 'transparent',
+      pick: () => this.setState({ picked: i }) }));
+    return { items, sel: items[this.state.picked] };
+  }
+}
+</script>
+</body>
+</html>

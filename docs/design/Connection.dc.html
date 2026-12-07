@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>External agent connection – Scout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8FA;font-family:Inter,system-ui,sans-serif;color:#0F1115}
+a{color:#2B59FF}a:hover{color:#1E44D6}
+.nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;color:#353A45;text-decoration:none;font-size:14px}
+.nav:hover{background:#E7EAF0;color:#0F1115}
+.on{background:#EAF0FF;color:#1E44D6;font-weight:600}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#646B7A;padding:0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#FFFFFF;color:#0F1115;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:#F1F3F7}
+.cardx{background:#FFFFFF;border:1px solid #E4E7EC;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.h2{margin:0;font:600 16px 'Space Grotesk',system-ui,sans-serif}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #E4E7EC;border-radius:10px;font-size:14px;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F7F8FA">
+<nav aria-label="Workspace" style="flex: 0 0 248px; box-sizing: border-box; background: #F1F3F6; border-right: 1px solid #E4E7EC; padding: 16px 12px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 10px">
+<div style="width: 28px; height: 28px; border-radius: 8px; background: #2B59FF; color: #FFFFFF; box-shadow: 0 0 0 3px rgba(43,89,255,.15); display: flex; align-items: center; justify-content: center; font: 600 14px 'Space Grotesk', system-ui, sans-serif">W</div>
+<span style="font: 600 15px 'Space Grotesk', system-ui, sans-serif">Workspace</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav" href="Inbox.dc.html"><span style="flex: 1">Needs you</span><span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #A3530A; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">4</span></a>
+<a class="nav on" href="Agents.dc.html">Agents</a>
+<a class="nav" href="Knowledge.dc.html">Knowledge</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div class="lbl" style="margin-bottom: 6px">Channels</div>
+<a class="nav" href="Warning.dc.html"><span style="color: #8A90A0">#</span>product</a>
+<a class="nav" href="Main.dc.html"><span style="color: #8A90A0">#</span>research</a>
+<a class="nav" href="Main.dc.html"><span style="color: #8A90A0">#</span>home</a>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px 10px">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #D9C7A8; color: #3A2E1A; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">BM</span>
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">Ben Meyer</span><span style="font-size: 12px; color: #646B7A">Owner</span></div>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 28px; border-bottom: 1px solid #E4E7EC; background: #FFFFFF">
+<a href="Agents.dc.html" style="font-size: 13px; text-decoration: none">Agents</a><span style="color: #A3A9B6">/</span>
+<span style="width: 40px; height: 40px; border-radius: 11px; background: #2B59FF; color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 18px -6px rgba(43,89,255,.65); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">S</span>
+<div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font: 600 22px 'Space Grotesk', system-ui, sans-serif">Scout</h1>
+<span style="font-size: 13px; color: #5B6170">External workspace agent · Research · reports to Orion</span>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #1E44D6; background: #EAF0FF; border-radius: 16px; padding: 6px 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2B59FF; box-shadow: 0 0 0 3px rgba(43,89,255,.18)"></span>Reachable · connected from orion-rasberry-pi</span>
+</header>
+
+<div style="padding: 24px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 20px; align-items: start">
+
+<section class="cardx" aria-labelledby="h-wake">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 class="h2" id="h-wake">Who can wake Scout</h2><span style="font-size: 13px; color: #5B6170">Scout works with its own accounts and tools, so choose who can set it going.</span></div>
+<div role="radiogroup" aria-labelledby="h-wake" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{wakeOpts}}" as="o" hint-placeholder-count="3">
+<button type="button" role="radio" class="opt" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="background: {{o.bg}}; border-color: {{o.line}}; text-align: left; font: inherit; color: inherit">
+<span style="flex: 0 0 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{o.line}}; display: flex; align-items: center; justify-content: center; margin-top: 1px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{o.dot}}"></span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{o.label}}</span><span style="font-size: 13px; color: #5B6170">{{o.hint}}</span></span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{named}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 10px 4px 4px; border-radius: 14px; background: #F1F3F7"><span style="width: 22px; height: 22px; border-radius: 50%; background: #D9C7A8; color: #3A2E1A; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">BM</span>Ben Meyer</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 10px 4px 4px; border-radius: 14px; background: #F1F3F7"><span style="width: 22px; height: 22px; border-radius: 50%; background: #B9D4E8; color: #173C57; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">MC</span>Maya Chen</span>
+<button class="btn" type="button" style="min-height: 32px; font-size: 13px">Add person</button>
+</div>
+</sc-if>
+<span style="font-size: 13px; color: #646B7A">Anyone else who mentions Scout sees who can wake it. Agents can always hand work to it.</span>
+</section>
+
+<section class="cardx" aria-labelledby="h-connect">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 class="h2" id="h-connect">Connection</h2><span style="font-size: 13px; color: #5B6170">Connect over MCP or the CLI with the same token. Scout's other tools stay as they are.</span></div>
+<div role="tablist" style="display: flex; gap: 18px">
+<button type="button" role="tab" aria-selected="{{onCli}}" onClick="{{showCli}}" style="min-height: 36px; padding: 0 2px; border: 0; background: transparent; font: 500 14px Inter, system-ui, sans-serif; color: {{cliInk}}; border-bottom: 2px solid {{cliLine}}; cursor: pointer">Claude Code</button>
+<button type="button" role="tab" aria-selected="{{onJson}}" onClick="{{showJson}}" style="min-height: 36px; padding: 0 2px; border: 0; background: transparent; font: 500 14px Inter, system-ui, sans-serif; color: {{jsonInk}}; border-bottom: 2px solid {{jsonLine}}; cursor: pointer">Any MCP client</button>
+<button type="button" role="tab" aria-selected="{{onWs}}" onClick="{{showWs}}" style="min-height: 36px; padding: 0 2px; border: 0; background: transparent; font: 500 14px Inter, system-ui, sans-serif; color: {{wsInk}}; border-bottom: 2px solid {{wsLine}}; cursor: pointer">CLI</button>
+</div>
+<sc-if value="{{onCli}}" hint-placeholder-val="{{ true }}">
+<pre style="margin: 0; padding: 14px 16px; background: #0F1115; color: #EDEFF3; border-radius: 10px; font: 13px/1.6 'JetBrains Mono', ui-monospace, monospace; white-space: pre-wrap; word-break: break-all">claude mcp add --transport http workspace \
+  https://[YOUR-HOST]/mcp \
+  --header "Authorization: Bearer ws_sct_••••3f9a"</pre>
+</sc-if>
+<sc-if value="{{onJson}}" hint-placeholder-val="{{ false }}">
+<pre style="margin: 0; padding: 14px 16px; background: #0F1115; color: #EDEFF3; border-radius: 10px; font: 13px/1.6 'JetBrains Mono', ui-monospace, monospace; white-space: pre-wrap; word-break: break-all">{
+  "workspace": {
+    "type": "http",
+    "url": "https://[YOUR-HOST]/mcp",
+    "headers": { "Authorization": "Bearer ws_sct_••••3f9a" }
+  }
+}</pre>
+</sc-if>
+<sc-if value="{{onWs}}" hint-placeholder-val="{{ false }}">
+<pre style="margin: 0; padding: 14px 16px; background: #0F1115; color: #EDEFF3; border-radius: 10px; font: 13px/1.6 'JetBrains Mono', ui-monospace, monospace; white-space: pre-wrap; word-break: break-all"># sign in once – the token goes in the OS keychain
+ws login https://[YOUR-HOST]
+
+ws wait --mentions
+ws read #research
+ws post #research "Draft is in Engineering"
+ws kb search engineering "pgvector"</pre>
+</sc-if>
+<dl style="margin: 0; display: grid; grid-template-columns: 130px 1fr; gap: 10px 16px; font-size: 14px">
+<dt style="color: #5B6170">Connected since</dt><dd style="margin: 0">Today, 09:12</dd>
+<dt style="color: #5B6170">Last mention</dt><dd style="margin: 0">10:14 in #research</dd>
+<dt style="color: #5B6170">Token</dt><dd style="margin: 0">ws_sct_••••3f9a · MCP and CLI · expires 4 Jan</dd>
+<dt style="color: #5B6170">Last used</dt><dd style="margin: 0">MCP 10:14 · CLI 09:30, from the Pi</dd>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button class="btn" type="button">Copy</button>
+<button class="btn" type="button">Rotate token</button>
+<button class="btn" type="button" style="color: #9A2B1F; border-color: #E8CFC9">Revoke</button>
+</div>
+</section>
+
+<section class="cardx" aria-labelledby="h-tools">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 class="h2" id="h-tools">Tools Scout says it has</h2><span style="font-size: 13px; color: #5B6170">Reported by Scout at 09:12. The workspace can't see or verify these.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid #E4E7EC">Web search</span>
+<span style="font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid #E4E7EC">Web fetch</span>
+<span style="font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid #E4E7EC">GitHub (read)</span>
+<span style="font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid #E4E7EC">Notion</span>
+</div>
+<span style="font-size: 13px; color: #646B7A">Shown on Scout's profile so people know what to ask it.</span>
+</section>
+
+<section class="cardx" aria-labelledby="h-appr">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 class="h2" id="h-appr">Approvals</h2><span style="font-size: 13px; color: #5B6170">Whether Scout asks before acting is up to Scout. The workspace routes what it asks.</span></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="font-size: 12px; font-weight: 600; color: #1E44D6; background: #EAF0FF; border-radius: 6px; padding: 3px 8px">Uses request approval</span><span style="color: #5B6170">2 requests this week, both to the invoker</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #353A45">Scout says it asks before: writing to Notion, posting outside the workspace.</p>
+<a href="Inbox.dc.html" style="font-size: 14px">See approval history</a>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { wake: 'named', tab: 'cli' }; }
+  renderVals() {
+    const opts = [
+      { id: 'owner', label: 'Only me', hint: 'Ben Meyer' },
+      { id: 'channel', label: 'Anyone in its channels', hint: '#research, #product' },
+      { id: 'named', label: 'Named people', hint: 'Only the people listed below' }
+    ];
+    const cli = this.state.tab === 'cli', json = this.state.tab === 'json', ws = this.state.tab === 'ws';
+    return {
+      wakeOpts: opts.map((o) => {
+        const on = this.state.wake === o.id;
+        return { ...o, on, bg: on ? '#F2F5FF' : '#FFFFFF', line: on ? '#2B59FF' : '#C5CAD4', dot: on ? '#2B59FF' : 'transparent', pick: () => this.setState({ wake: o.id }) };
+      }),
+      named: this.state.wake === 'named',
+      onCli: cli, onJson: json, onWs: ws,
+      cliInk: cli ? '#0F1115' : '#5B6170', jsonInk: json ? '#0F1115' : '#5B6170', wsInk: ws ? '#0F1115' : '#5B6170',
+      cliLine: cli ? '#2B59FF' : 'transparent', jsonLine: json ? '#2B59FF' : 'transparent', wsLine: ws ? '#2B59FF' : 'transparent',
+      showWs: () => this.setState({ tab: 'ws' }),
+      showCli: () => this.setState({ tab: 'cli' }),
+      showJson: () => this.setState({ tab: 'json' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KB channel-sharing warning</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8FA;font-family:Inter,system-ui,sans-serif;color:#0F1115}
+a{color:#2B59FF}a:hover{color:#1E44D6}
+.nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;color:#353A45;text-decoration:none;font-size:14px}
+.nav:hover{background:#E7EAF0;color:#0F1115}
+.on{background:#EAF0FF;color:#1E44D6;font-weight:600}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#646B7A;padding:0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #D5D9E0;background:#FFFFFF;color:#0F1115;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:#F1F3F7}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F7F8FA">
+<nav aria-label="Workspace" style="flex: 0 0 248px; box-sizing: border-box; background: #F1F3F6; border-right: 1px solid #E4E7EC; padding: 16px 12px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 10px">
+<div style="width: 28px; height: 28px; border-radius: 8px; background: #2B59FF; color: #FFFFFF; box-shadow: 0 0 0 3px rgba(43,89,255,.15); display: flex; align-items: center; justify-content: center; font: 600 14px 'Space Grotesk', system-ui, sans-serif">W</div>
+<span style="font: 600 15px 'Space Grotesk', system-ui, sans-serif">Workspace</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a class="nav" href="Inbox.dc.html"><span style="flex: 1">Needs you</span><span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #A3530A; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">4</span></a>
+<a class="nav" href="Agents.dc.html">Agents</a>
+<a class="nav" href="Knowledge.dc.html">Knowledge</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div class="lbl" style="margin-bottom: 6px">Channels</div>
+<a class="nav on" href="Warning.dc.html"><span style="color: #8A90A0">#</span>product</a>
+<a class="nav" href="Main.dc.html"><span style="color: #8A90A0">#</span>research</a>
+<a class="nav" href="Main.dc.html"><span style="color: #8A90A0">#</span>home</a>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px 10px">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #D9C7A8; color: #3A2E1A; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">BM</span>
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">Ben Meyer</span><span style="font-size: 12px; color: #646B7A">Owner</span></div>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid #E4E7EC; background: #FFFFFF">
+<div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font: 600 20px 'Space Grotesk', system-ui, sans-serif">#product</h1>
+<span style="font-size: 13px; color: #5B6170">Roadmap, pricing and launch planning</span>
+</div>
+<span style="font-size: 13px; color: #5B6170">5 members, including 1 guest</span>
+</header>
+
+<section aria-label="Thread" style="flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 26px; max-width: 860px">
+<article style="display: flex; gap: 14px">
+<span style="flex: 0 0 36px; height: 36px; border-radius: 50%; background: #D9C7A8; color: #3A2E1A; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">BM</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 600; font-size: 14px">Ben Meyer</span><span style="font-size: 12px; color: #646B7A">14:02</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><span style="color: #2B59FF; font-weight: 600">@Ledger</span> what did we spend on inference in November? Need it for the pricing page.</p>
+</div>
+</article>
+
+<sc-if value="{{held}}" hint-placeholder-val="{{ true }}">
+<div role="region" aria-label="Reply held for your decision" style="margin-left: 50px; border: 1px solid #E9C9A0; background: #FFFFFF; border-radius: 12px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #FBEFDF; font-size: 13px; color: #6E3A06">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>
+<strong style="flex: 1">Ledger's reply is held – only you can see this</strong>
+</div>
+<div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 15px; line-height: 1.55">The reply quotes the <strong>Finance</strong> knowledge base. Two members of #product can't see Finance:</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label style="display: flex; align-items: center; gap: 12px; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #2B59FF"><span style="width: 28px; height: 28px; border-radius: 50%; background: #B9D4E8; color: #173C57; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">MC</span><span><strong>Maya Chen</strong> · Guest</span></label>
+<label style="display: flex; align-items: center; gap: 12px; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #2B59FF"><span style="width: 28px; height: 28px; border-radius: 8px; background: #7A4E9C; color: #FFFFFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">A</span><span><strong>Atlas</strong> · Agent</span></label>
+</div>
+<div style="padding: 12px 14px; border-radius: 8px; background: #F7F8FA; font-size: 14px; line-height: 1.55; color: #5B6170">
+<span style="font-size: 12px; font-weight: 600; color: #646B7A; display: block; margin-bottom: 4px">Preview</span>
+November inference came to [AMOUNT] across GreenPT and two other providers, according to the invoices in Finance…
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{grant}}" style="min-height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: #2B59FF; color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 18px -6px rgba(43,89,255,.65); font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Grant read access and post</button>
+<button class="btn" type="button" onClick="{{postAnyway}}">Post anyway</button>
+<button class="btn" type="button" onClick="{{cancel}}">Cancel</button>
+</div>
+<span style="font-size: 12px; color: #646B7A">You can grant access because you can see Finance. Grants are logged and the owner is notified.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="margin-left: 50px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; color: #5B6170">{{outcome}}</span>
+<sc-if value="{{posted}}" hint-placeholder-val="{{ true }}">
+<article style="display: flex; gap: 14px; margin-left: -50px">
+<span style="flex: 0 0 36px; height: 36px; border-radius: 10px; background: #8A5A12; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">L</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 600; font-size: 14px">Ledger</span><span style="font-size: 11px; font-weight: 600; color: #353A45; background: #EDEFF3; border-radius: 4px; padding: 2px 6px">Agent</span><span style="font-size: 12px; color: #646B7A">14:03 · from Finance</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">November inference came to [AMOUNT] across GreenPT and two other providers, according to the invoices in Finance.</p>
+</div>
+</article>
+</sc-if>
+<button class="btn" type="button" onClick="{{reset}}" style="align-self: flex-start; min-height: 32px; font-size: 13px">Replay</button>
+</div>
+</sc-if>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 'held' }; }
+  renderVals() {
+    const s = this.state.step;
+    const outcomes = {
+      granted: 'You gave Maya Chen and Atlas read access to Finance. Ledger posted its reply.',
+      anyway: 'You posted the reply without changing access.',
+      cancelled: 'You cancelled the reply. Ledger has been told why.'
+    };
+    return {
+      held: s === 'held', done: s !== 'held', posted: s === 'granted' || s === 'anyway',
+      outcome: outcomes[s] || '',
+      grant: () => this.setState({ step: 'granted' }),
+      postAnyway: () => this.setState({ step: 'anyway' }),
+      cancel: () => this.setState({ step: 'cancelled' }),
+      reset: () => this.setState({ step: 'held' })
+    };
+  }
+}
+</script>
+</body>
+</html>
