@@ -5,12 +5,14 @@ namespace Database\Seeders;
 use App\Models\Agent;
 use App\Models\Channel;
 use App\Models\KbGrant;
+use App\Models\KbItem;
 use App\Models\KnowledgeBase;
 use App\Models\Member;
 use App\Models\Message;
 use App\Models\Run;
 use App\Models\Thread;
 use App\Models\User;
+use App\Services\Knowledge\KbIndexer;
 use App\Services\Knowledge\SkillInstaller;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
@@ -25,6 +27,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Seeding doesn't need live updates, and this lets it run without Reverb.
+        config(['broadcasting.default' => 'null']);
+
         $ben = User::create([
             'name' => 'Ben Meyer',
             'email' => 'ben@example.com',
@@ -126,6 +131,11 @@ class DatabaseSeeder extends Seeder
         $fin->items()->create(['kind' => 'note', 'title' => 'Month-end close', 'body' => 'Reconcile Stripe payouts, file receipts, export to accountant by the 5th.', 'created_by_member_id' => $benM->id]);
         $prod->items()->create(['kind' => 'note', 'title' => 'PWA launch checklist', 'body' => "- Manifest and icons\n- Web Push with VAPID keys\n- Offline shell\n- Install prompt copy", 'created_by_member_id' => $benM->id]);
 
+        // Index the demo notes so search works straight away (the local embedder is used without an API key).
+        foreach (KbItem::all() as $item) {
+            app(KbIndexer::class)->index($item);
+        }
+
         // Skills library: an approved version pinned to Orion, and a newer one waiting for review.
         $skills = app(SkillInstaller::class);
         $writer = "---\nname: kb-writer\ndescription: Write short, sourced notes into a workspace knowledge base.\nversion: 1.2\n---\n\n# KB writer\n\n1. Search the target KB first so you don't duplicate a note.\n2. Keep notes under 300 words, with sources as links at the end.\n3. Post the note with `ws kb write <kb> --title ...` and link it in the thread.\n";
@@ -142,6 +152,12 @@ class DatabaseSeeder extends Seeder
                 'name' => $native->member->name.' memory', 'slug' => Str::slug($native->member->name).'-memory',
                 'description' => 'Private memory for '.$native->member->name,
             ]);
+        }
+
+        // Demo inbox items (held reply, tool call, budget raise). Tests use this seeder as fixture
+        // data and count its rows, so they get the workspace without them.
+        if (! app()->runningUnitTests()) {
+            $this->call(DemoInboxSeeder::class);
         }
     }
 

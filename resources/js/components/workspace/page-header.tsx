@@ -19,12 +19,13 @@ export function PageHeader({
                 className,
             )}
         >
-            <div className="flex min-w-0 flex-1 items-baseline gap-3">
-                <h1 className="truncate font-display text-lg font-semibold text-ink">
+            {/* Stacked on phones so the title never truncates; side by side from sm up. */}
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                <h1 className="shrink-0 truncate font-display text-lg font-semibold text-ink">
                     {title}
                 </h1>
                 {subtitle && (
-                    <span className="truncate text-sm text-ink-3">
+                    <span className="min-w-0 text-sm text-ink-3 sm:truncate">
                         {subtitle}
                     </span>
                 )}
